@@ -20,17 +20,20 @@
 <body>
 <main>
   <h1>Digital Bhakti – Privacy Policy</h1>
-  <p class="muted">Last updated: 26 November 2026</p>
+  <p class="muted">Last updated: 2 December 2026</p>
 
   <section>
     <h2>संक्षेप में (हिंदी)</h2>
     <ul>
       <li>आपका जप, माला, स्ट्रीक, दीये, ग्रंथ-पाठ की प्रगति, प्रोफ़ाइल (नाम, शहर, फ़ोटो, इष्ट देव) और भजन का इतिहास <b>आपके फ़ोन में</b> रहता है।</li>
-      <li>अगर आप "Gmail से लॉगिन" करते हैं, तो इसका बैकअप <b>आपकी अपनी Google Drive</b> के एक छुपे ऐप-फ़ोल्डर (appDataFolder) में जाता है। इसे सिर्फ़ यही ऐप पढ़ सकता है – हम (डेवलपर) इसे नहीं देख सकते। ऐप आपकी Drive की बाकी फ़ाइलें नहीं देख सकता।</li>
+      <li>अगर आप "Gmail से लॉगिन" करते हैं, तो इसका बैकअप (पसंदीदा भजन, प्लेलिस्ट और प्रोफ़ाइल फ़ोटो समेत) <b>आपकी अपनी Google Drive</b> के एक छुपे ऐप-फ़ोल्डर (appDataFolder) में जाता है, ताकि दोबारा लॉगिन करने पर सब वापस आ जाए। इसे सिर्फ़ यही ऐप पढ़ सकता है – हम (डेवलपर) इसे नहीं देख सकते। ऐप आपकी Drive की बाकी फ़ाइलें नहीं देख सकता।</li>
       <li>लॉगिन से हम आपका ईमेल और नाम लेते हैं। ये, आपकी प्रोफ़ाइल (नाम, शहर, इष्ट देव) और भक्ति के आँकड़े (जप, माला, स्ट्रीक, दीये, भजन के मिनट) हमारे Google Firebase खाते में रखे जाते हैं, ताकि हम ऐप बेहतर बना सकें, आपकी मदद कर सकें और आपको उपहार में दीये दे सकें। मंत्र, फ़ोटो और लोकेशन नहीं भेजे जाते।</li>
+      <li>अगर आप प्रोफ़ाइल में "एडमिन को समस्या बताएँ" से कोई संदेश भेजते हैं, तो वह संदेश आपके नाम, ईमेल, ऐप वर्ज़न और फ़ोन मॉडल के साथ हमारी टीम (ऐप के एडमिन) को जाता है, ताकि हम आपकी मदद कर सकें। यह किसी दूसरे यूज़र को नहीं दिखता।</li>
+      <li>ऊपर बताई जानकारी सिर्फ़ डेवलपर और उसके चुने हुए एडमिन देख सकते हैं – ऐप के ज़रिये, आपकी मदद करने, आपको दीये, विज्ञापन-मुक्त समय या ग्रंथ उपहार में देने के लिए। एडमिन जो भी बदलाव करते हैं, उसका रिकॉर्ड रखा जाता है। कोई दूसरा यूज़र आपकी जानकारी नहीं देख सकता।</li>
       <li>ऐप में Google Firebase Analytics है, जो बिना नाम-ईमेल के बताता है कि ऐप के कौन-से हिस्से इस्तेमाल होते हैं।</li>
       <li>पंचांग के लिए लोकेशन (अनुमति देने पर) सिर्फ़ फ़ोन में इस्तेमाल होती है – सबसे पास का शहर ढूँढने के लिए। लोकेशन कहीं भेजी नहीं जाती।</li>
       <li>हम आपका डेटा किसी को नहीं बेचते।</li>
+      <li>प्रोफ़ाइल → सबसे नीचे "खाता और सारा डेटा हटाएँ" दबाकर आप अपना सारा डेटा (फ़ोन, Drive बैकअप और हमारे पास रखी जानकारी) हमेशा के लिए हटा सकते हैं – आपके भेजे गए समस्या-संदेश भी।</li>
     </ul>
   </section>
 
@@ -39,10 +42,16 @@
     <p>Naam Jap counts, malas and streaks; दीया (diya) balance, unlocked books and reading progress; your profile (name, city, photo, birthday, chosen deity) if you enter it; liked bhajans, playlist and listening history; app settings. This data stays on your phone.</p>
 
     <h2>2. Google login and Drive backup (optional)</h2>
-    <p>If you choose “Gmail से लॉगिन करें”, the app asks Google for the <code>drive.appdata</code> permission only. A backup file (<code>digital_bhakti_backup.json</code>) containing the data in section 1 (except the photo) is saved in the hidden app folder of <b>your own</b> Google Drive, about once a day. Only this app can read that folder; the developer cannot access it, and the app cannot see any of your other Drive files. The app also reads your Google account’s email and display name to show which account is connected.</p>
+    <p>If you choose “Gmail से लॉगिन करें”, the app asks Google for the <code>drive.appdata</code> permission only. A backup file (<code>digital_bhakti_backup.json</code>) containing the data in section 1, and your profile photo as a separate file (<code>digital_bhakti_profile_photo.jpg</code>), are saved in the hidden app folder of <b>your own</b> Google Drive, about once a day, so that logging in again brings back your liked bhajans, playlists and photo. Only this app can read that folder; the developer cannot access it, and the app cannot see any of your other Drive files. The app also reads your Google account’s email and display name to show which account is connected.</p>
 
     <h2>2a. Your account record (Google Firebase)</h2>
-    <p>The app creates an anonymous Firebase account for your installation and stores one record for it in our Google Cloud Firestore database: your Google email (if you logged in), name, city and chosen deity (if entered), app version, device model and Android version, and summary counts – Naam Jap totals, malas, streak, active days, bhajan minutes, दीया balance and reading progress. We use it to understand how the app is used, to support you, and to give you gift दीये or other benefits. Your mantra text, photo, location and Drive backup are not sent. This record is kept while you use the app; email us (section 10) to have it deleted.</p>
+    <p>The app creates an anonymous Firebase account for your installation and stores one record for it in our Google Cloud Firestore database: your Google email (if you logged in), name, city and chosen deity (if entered), app version, device model and Android version, and summary counts – Naam Jap totals, malas, streak, active days, bhajan minutes, दीया balance and reading progress. We use it to understand how the app is used, to support you, and to give you gift दीये or other benefits. Your mantra text, photo, location and Drive backup are not sent. This record is kept while you use the app; you can delete it at any time (section 7).</p>
+
+    <h2>2b. Messages you send to us (“एडमिन को समस्या बताएँ”)</h2>
+    <p>Profile has a box to report a problem. If you send one, we store the text you wrote together with your name and email (if known), your anonymous app ID, app version and device model, so that our team can read it and help you. It is visible only to the developer and the app’s admins, never to other users. It is deleted when you delete your account (section 7), or earlier on request.</p>
+
+    <h2>2c. Who can see your record, and gifts</h2>
+    <p>Your account record (section 2a) and your messages (section 2b) can be seen only by the developer and a small number of admins the developer appoints, using an admin screen inside the app. Admins use it to support you and to give you benefits – gift दीये, ad-free time or free access to books. Every admin action (who did what, for whom and when) is logged. The app also reads prices of books and app-wide settings (for example, whether the Bhajan section is shown) from the same database; these contain no personal data. Access is enforced by Firestore security rules; no other user can read your data.</p>
 
     <h2>3. Location</h2>
     <p>If you allow approximate location, it is used on the device to choose the nearest city for Panchang (sunrise, sunset, tithi). It is not sent to us or to any third party. You can instead pick a city by hand.</p>
@@ -56,12 +65,13 @@
     <h2>6. Notifications</h2>
     <p>Reminders (daily jap reminder, streak reminder) are created on your phone. No personal data is sent anywhere for reminders.</p>
 
-    <h2>7. Deleting your data</h2>
+    <h2 id="delete">7. Deleting your account and data</h2>
     <ul>
-      <li>In the app: Profile → Google backup → “लॉगआउट” disconnects your account and revokes access.</li>
+      <li><b>In the app (everything at once):</b> Profile → scroll to the end → “खाता और सारा डेटा हटाएँ” (Delete account and all data). This permanently deletes your Drive backup, your Firebase account record (section 2a), the messages you sent us (section 2b) and all data on the phone. A record of gifts given to your anonymous app ID (amounts only, no name or email) and the admin action log (which may mention your name, to keep admins accountable) are kept. It needs an internet connection.</li>
+      <li><b>Without the app:</b> email us from the Gmail used in the app (section 10) with the subject “Delete my Digital Bhakti data”. We delete your account record and messages within 30 days and reply to confirm. Anonymous analytics and crash data are kept by Google for its standard retention period (up to 14 months for Analytics, 90 days for Crashlytics) and are not linked to your name or email.</li>
+      <li>In the app: Profile → Google backup → “लॉगआउट” only disconnects your account and revokes access; your data stays.</li>
       <li>To delete the Drive backup: Google Drive (web) → Settings → Manage apps → Digital Bhakti → “Delete hidden app data”.</li>
       <li>Uninstalling the app deletes all data stored on the phone.</li>
-      <li>To delete your Firebase account record (section 2a), email us from the Gmail used in the app.</li>
     </ul>
 
     <h2>8. Children</h2>
