@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Bhakti – भजन सुनें</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Digital Bhakti ऐप में भजन सुनें 🙏">
+<meta property="og:description" content="भजन, नाम जप, पंचांग और ग्रंथ – एक ही ऐप में, बिल्कुल मुफ़्त।">
+<!-- Short share link (since 17 Dec 2026): b?v=<video id>. The older bhajan.html?v=…&t=… still works. -->
+<style>
+  body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#fff7ec;color:#3a2410;
+       display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+  .card{max-width:420px;padding:28px 22px}
+  .om{font-size:64px;line-height:1}
+  img{width:100%;border-radius:14px;margin:14px 0 4px;display:none}
+  h1{font-size:22px;margin:14px 0 6px}
+  #t{font-size:17px;margin:0 0 22px;color:#7a4a17;word-break:break-word}
+  a.btn{display:block;margin:12px 0;padding:15px;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none}
+  .open{background:#e8711c;color:#fff}
+  .get{background:#fff;color:#e8711c;border:2px solid #e8711c}
+  small{display:block;margin-top:18px;color:#8b6b4a;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="om">🕉️</div>
+  <h1>Digital Bhakti ऐप में सुनें</h1>
+  <img id="img" alt="">
+  <p id="t"></p>
+  <a class="btn open" id="open" href="#">▶ ऐप में सुनें</a>
+  <a class="btn get" id="get" href="#">⬇ ऐप डाउनलोड करें (मुफ़्त)</a>
+  <small>ऐप इंस्टॉल करके खोलते ही यही भजन चलेगा।</small>
+</div>
+<script>
+(function () {
+  var PKG = "com.digitalbhakti.app";
+  var v = new URLSearchParams(location.search).get("v") || "";
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v)) v = "";
+  // Play Store with referrer: after the install the app reads yt=<id> and plays this bhajan.
+  var play = "https://play.google.com/store/apps/details?id=" + PKG +
+             (v ? "&referrer=" + encodeURIComponent("yt=" + v) : "");
+  // Android Chrome: opens the app if installed, else the Play Store (browser_fallback_url).
+  var intent = "intent://bhajan" + (v ? "?v=" + v : "") + "#Intent;scheme=digitalbhakti;package=" + PKG +
+               ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  var android = /Android/i.test(navigator.userAgent);
+  document.getElementById("get").href = play;
+  document.getElementById("open").href = android ? intent : play;
+  if (v) {
+    var img = document.getElementById("img");
+    img.onload = function () { img.style.display = "block"; };
+    img.src = "https://i.ytimg.com/vi/" + v + "/hqdefault.jpg";
+    // The title is not in the link (keeps it short); YouTube's oEmbed gives it when the browser allows.
+    fetch("https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + v))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.title) document.getElementById("t").textContent = "🎵 " + j.title; })
+      .catch(function () {});
+  }
+  if (android) setTimeout(function () { location.href = intent; }, 150);
+})();
+</script>
+</body>
+</html>
