@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Bhakti – मंडली में जुड़ें</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="मेरी मंडली में साथ जप करें 🙏">
+<meta property="og:description" content="Digital Bhakti ऐप – नाम जप, भजन, पंचांग और ग्रंथ, बिल्कुल मुफ़्त।">
+<!-- Group (मंडली) invitation link: g?i=<group id>. Opens the app's group page, or the Play Store
+     (referrer grp=<id>: after the install the app opens that group). Copy to the privacy repo. -->
+<style>
+  body{margin:0;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#fff7ec;color:#3a2410;
+       display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+  .card{max-width:420px;padding:28px 22px}
+  .om{font-size:64px;line-height:1}
+  h1{font-size:22px;margin:14px 0 6px}
+  p{font-size:16px;margin:0 0 22px;color:#7a4a17}
+  a.btn{display:block;margin:12px 0;padding:15px;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none}
+  .open{background:#e8711c;color:#fff}
+  .get{background:#fff;color:#e8711c;border:2px solid #e8711c}
+  small{display:block;margin-top:18px;color:#8b6b4a;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="om">👥</div>
+  <h1>आपको एक जप मंडली में बुलाया गया है</h1>
+  <p>Digital Bhakti ऐप में मिलकर नाम जप करें – सबके जप एक साथ जुड़ते हैं।</p>
+  <a class="btn open" id="open" href="#">🙏 ऐप में मंडली खोलें</a>
+  <a class="btn get" id="get" href="#">⬇ ऐप डाउनलोड करें (मुफ़्त)</a>
+  <small>ऐप इंस्टॉल करके खोलते ही यही मंडली खुलेगी।</small>
+</div>
+<script>
+(function () {
+  var PKG = "com.digitalbhakti.app";
+  var i = new URLSearchParams(location.search).get("i") || "";
+  if (!/^[A-Za-z0-9]{10,40}$/.test(i)) i = "";
+  var play = "https://play.google.com/store/apps/details?id=" + PKG +
+             (i ? "&referrer=" + encodeURIComponent("grp=" + i) : "");
+  var intent = "intent://group" + (i ? "?i=" + i : "") + "#Intent;scheme=digitalbhakti;package=" + PKG +
+               ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  var android = /Android/i.test(navigator.userAgent);
+  document.getElementById("get").href = play;
+  document.getElementById("open").href = android ? intent : play;
+  if (android && i) setTimeout(function () { location.href = intent; }, 150);
+})();
+</script>
+</body>
+</html>
